@@ -33,8 +33,28 @@ def cyrillic_to_latin(text: str) -> str:
     """Transliterator for Azerbaijani Cyrillic to Latin."""
     return text.translate(_CYRILLIC_TO_LATIN_TABLE)
 
-def latin_to_cyrillic(text: str) -> str:
-    """Transliterator for Azerbaijani Latin to Cyrillic."""
+_CYRILLIC_DIGRAPHS = {
+    'şç': 'щ', 'ts': 'ц', 'yu': 'ю', 'ya': 'я',
+}
+_DIGRAPH_RE = re.compile('|'.join(_CYRILLIC_DIGRAPHS), re.IGNORECASE)
+
+
+def _replace_digraph(match: "re.Match[str]") -> str:
+    found = match.group(0)
+    result = _CYRILLIC_DIGRAPHS[found.lower()]
+    # "Ts" and "Ya" capitalise the Cyrillic letter; "TS" and "YA" are all caps.
+    return result.upper() if found[0].isupper() else result
+
+
+def latin_to_cyrillic(text: str, digraphs: bool = False) -> str:
+    """Transliterator for Azerbaijani Latin to Cyrillic.
+
+    With ``digraphs=True`` the sequences ``ts``, ``yu``, ``ya`` and ``şç`` are
+    mapped to the single letters ц, ю, я and щ (case-preserving). This is opt-in
+    because the sequences are ambiguous in ordinary words (e.g. "tsunami" vs "t"+"s").
+    """
+    if digraphs:
+        text = _DIGRAPH_RE.sub(_replace_digraph, text)
     return text.translate(_LATIN_TO_CYRILLIC_TABLE)
 
 def upper(text: str) -> str:

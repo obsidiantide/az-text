@@ -23,6 +23,7 @@ from az_text import cyrillic_to_latin, latin_to_cyrillic, upper, lower, slugify,
 # Transliteration
 cyrillic_to_latin("Салам, Нәҹәсән?")  # Salam, Nəcəsən?
 latin_to_cyrillic("Salam, Nəcəsən?")  # Салам, Нәҹәсән?
+latin_to_cyrillic("Yaz, sirk", digraphs=True)  # opt-in: ts/yu/ya/şç become ц/ю/я/щ
 
 # Case conversion
 upper("Bakı, İsmayıllı")  # BAKI, İSMAYILLI

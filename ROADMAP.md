@@ -3,7 +3,7 @@
 ## Core Features
 - [x] Ordinal numbers ("birinci", "iyirmi beşinci") via `ordinal_to_words`
 - [x] Currency formatting in words with qəpik via `currency_to_words`
-- [ ] Latin-to-Cyrillic digraph support (`ts`, `yu`, `ya`)
+- [x] Latin-to-Cyrillic digraph support (`ts`, `yu`, `ya`, `şç`) via `digraphs=True`
 - [x] Alphabet-aware `sort_key` for collation
 
 ## Test Coverage

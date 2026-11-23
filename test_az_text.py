@@ -156,3 +156,30 @@ def test_sort_key_is_case_insensitive_and_handles_dotted_i():
 
 def test_sort_key_puts_non_letters_first_and_prefix_before_longer():
     assert sorted(["a b", "ab", "a1", "a"], key=sort_key) == ["a", "a b", "a1", "ab"]
+
+
+@pytest.mark.parametrize("latin,expected", [
+    ("ts", "ц"),
+    ("Ts", "Ц"),
+    ("TS", "Ц"),
+    ("yu", "ю"),
+    ("Yu", "Ю"),
+    ("ya", "я"),
+    ("Ya", "Я"),
+    ("şç", "щ"),
+    ("Şç", "Щ"),
+    ("yaş", "яш"),
+    ("kitab", "китаб"),
+])
+def test_latin_to_cyrillic_digraphs(latin, expected):
+    assert latin_to_cyrillic(latin, digraphs=True) == expected
+
+
+def test_latin_to_cyrillic_digraphs_are_opt_in():
+    assert latin_to_cyrillic("ya") == "ја"
+    assert latin_to_cyrillic("ts") == "тс"
+
+
+def test_digraph_roundtrip_from_cyrillic():
+    for word in ["цирк", "юмор", "яз", "Щука", "Ялан"]:
+        assert latin_to_cyrillic(cyrillic_to_latin(word), digraphs=True) == word
