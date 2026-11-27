@@ -1,5 +1,5 @@
 import pytest
-from az_text import cyrillic_to_latin, latin_to_cyrillic, upper, lower, slugify, amount_to_words, ordinal_to_words, currency_to_words, sort_key
+from az_text import cyrillic_to_latin, latin_to_cyrillic, upper, lower, slugify, amount_to_words, ordinal_to_words, currency_to_words, sort_key, title
 
 def test_cyrillic_to_latin():
     assert cyrillic_to_latin("Салам, Нәҹәсән?") == "Salam, Nəcəsən?"
@@ -183,3 +183,13 @@ def test_latin_to_cyrillic_digraphs_are_opt_in():
 def test_digraph_roundtrip_from_cyrillic():
     for word in ["цирк", "юмор", "яз", "Щука", "Ялан"]:
         assert latin_to_cyrillic(cyrillic_to_latin(word), digraphs=True) == word
+
+
+def test_title_azerbaijani_dotted_and_dotless_i():
+    assert title("iLHAM əliyev") == "İlham Əliyev"
+    assert title("ışıq İSTANBUL") == "Işıq İstanbul"
+
+
+def test_title_keeps_punctuation_digits_and_spacing():
+    assert title("bakı-2024,  gəncə!") == "Bakı-2024,  Gəncə!"
+    assert title("") == ""

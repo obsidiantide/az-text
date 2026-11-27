@@ -5,6 +5,7 @@
 - [x] Currency formatting in words with qəpik via `currency_to_words`
 - [x] Latin-to-Cyrillic digraph support (`ts`, `yu`, `ya`, `şç`) via `digraphs=True`
 - [x] Alphabet-aware `sort_key` for collation
+- [x] Azerbaijani-aware `title` case conversion
 
 ## Test Coverage
 - [x] Edge cases for transliteration, case conversion, slugify and `amount_to_words`

@@ -18,7 +18,7 @@ pip install az-text
 ## Usage
 
 \`\`\`python
-from az_text import cyrillic_to_latin, latin_to_cyrillic, upper, lower, slugify, amount_to_words, ordinal_to_words, currency_to_words, sort_key
+from az_text import cyrillic_to_latin, latin_to_cyrillic, upper, lower, slugify, amount_to_words, ordinal_to_words, currency_to_words, sort_key, title
 
 # Transliteration
 cyrillic_to_latin("Салам, Нәҹәсән?")  # Salam, Nəcəsən?
@@ -28,6 +28,7 @@ latin_to_cyrillic("Yaz, sirk", digraphs=True)  # opt-in: ts/yu/ya/şç become ц
 # Case conversion
 upper("Bakı, İsmayıllı")  # BAKI, İSMAYILLI
 lower("BAKI, İSMAYILLI")  # bakı, ismayıllı
+title("iLHAM əliyev")  # İlham Əliyev
 
 # SEO slugify
 slugify("Mənim Gözəl Şəhərim!")  # menim-gozel-seherim
