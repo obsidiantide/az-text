@@ -9,7 +9,7 @@
 
 ## Test Coverage
 - [x] Edge cases for transliteration, case conversion, slugify and `amount_to_words`
-- [ ] Round-trip property tests with hypothesis
+- [x] Round-trip property tests with hypothesis
 
 ## Architecture & Refactoring
 - [ ] Package layout (`az_text/` with submodules) and `pyproject.toml`
