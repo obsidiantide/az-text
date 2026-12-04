@@ -152,6 +152,60 @@ def amount_to_words(amount: int) -> str:
     return " ".join(result).strip()
 
 
+_WORD_VALUES = {
+    "bir": 1, "iki": 2, "üç": 3, "dörd": 4, "beş": 5, "altı": 6, "yeddi": 7,
+    "səkkiz": 8, "doqquz": 9,
+    "on": 10, "iyirmi": 20, "otuz": 30, "qırx": 40, "əlli": 50, "altmış": 60,
+    "yetmiş": 70, "səksən": 80, "doxsan": 90,
+}
+_SCALE_WORDS = {
+    "min": 10**3, "milyon": 10**6, "milyard": 10**9, "trilyon": 10**12,
+}
+
+
+def words_to_amount(words: str) -> int:
+    """Parses Azerbaijani number words back to an integer (inverse of ``amount_to_words``).
+
+    >>> words_to_amount("yüz iyirmi üç")
+    123
+    >>> words_to_amount("min")
+    1000
+
+    Raises ``ValueError`` for anything ``amount_to_words`` would not produce.
+    """
+    if not isinstance(words, str):
+        raise TypeError("words must be a string")
+    tokens = lower(words).split()
+    if not tokens:
+        raise ValueError("words must not be empty")
+    if tokens == ["sıfır"]:
+        return 0
+
+    total = 0
+    group = 0
+    for token in tokens:
+        if token in _WORD_VALUES:
+            group += _WORD_VALUES[token]
+        elif token == "yüz":
+            if group >= 10:
+                raise ValueError("invalid number words: %r" % words)
+            group = (group or 1) * 100
+        elif token in _SCALE_WORDS:
+            if group == 0 and token != "min":
+                raise ValueError("invalid number words: %r" % words)
+            total += (group or 1) * _SCALE_WORDS[token]
+            group = 0
+        else:
+            raise ValueError("unknown word: %r" % token)
+    total += group
+
+    # The canonical spelling is the only valid one; this rejects bad ordering
+    # such as "beş iyirmi" or "min milyon".
+    if total >= 10**15 or amount_to_words(total) != " ".join(tokens):
+        raise ValueError("invalid number words: %r" % words)
+    return total
+
+
 _ORDINAL_SUFFIXES = {
     "a": "ıncı", "ı": "ıncı",
     "e": "inci", "ə": "inci", "i": "inci",

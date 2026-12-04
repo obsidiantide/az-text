@@ -193,3 +193,39 @@ def test_title_azerbaijani_dotted_and_dotless_i():
 def test_title_keeps_punctuation_digits_and_spacing():
     assert title("bakı-2024,  gəncə!") == "Bakı-2024,  Gəncə!"
     assert title("") == ""
+
+
+import pytest
+from az_text import words_to_amount
+
+
+@pytest.mark.parametrize("words, expected", [
+    ("sıfır", 0),
+    ("bir", 1),
+    ("on beş", 15),
+    ("yüz", 100),
+    ("yüz iyirmi üç", 123),
+    ("iki yüz", 200),
+    ("min", 1000),
+    ("iki min üç yüz", 2300),
+    ("bir milyon", 1000000),
+    ("bir milyon min", 1001000),
+    ("doqquz yüz doxsan doqquz trilyon", 999 * 10**12),
+    ("  İyirmi   BEŞ ", 25),
+])
+def test_words_to_amount(words, expected):
+    assert words_to_amount(words) == expected
+
+
+@pytest.mark.parametrize("words", [
+    "", "   ", "salam", "beş iyirmi", "min milyon", "iyirmi yüz", "milyon",
+    "bir bir", "on on", "yüz yüz",
+])
+def test_words_to_amount_rejects_invalid(words):
+    with pytest.raises(ValueError):
+        words_to_amount(words)
+
+
+def test_words_to_amount_rejects_non_string():
+    with pytest.raises(TypeError):
+        words_to_amount(5)  # type: ignore[arg-type]

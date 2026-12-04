@@ -36,3 +36,10 @@ def test_slugify_output_charset_and_idempotence(text):
 def test_case_conversion_idempotent(text):
     assert upper(upper(text)) == upper(text)
     assert lower(lower(text)) == lower(text)
+
+
+@given(st.integers(min_value=0, max_value=10**15 - 1))
+def test_words_to_amount_round_trip(n):
+    from az_text import amount_to_words, words_to_amount
+
+    assert words_to_amount(amount_to_words(n)) == n
