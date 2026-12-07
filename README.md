@@ -18,7 +18,7 @@ pip install az-text
 ## Usage
 
 \`\`\`python
-from az_text import cyrillic_to_latin, latin_to_cyrillic, upper, lower, slugify, amount_to_words, words_to_amount, ordinal_to_words, currency_to_words, sort_key, title
+from az_text import cyrillic_to_latin, latin_to_cyrillic, upper, lower, slugify, amount_to_words, words_to_amount, ordinal_to_words, words_to_ordinal, currency_to_words, sort_key, title
 
 # Transliteration
 cyrillic_to_latin("Салам, Нәҹәсән?")  # Salam, Nəcəsən?
@@ -36,6 +36,7 @@ slugify("Mənim Gözəl Şəhərim!")  # menim-gozel-seherim
 # Numbers to Words
 amount_to_words(1999)  # min doqquz yüz doxsan doqquz
 words_to_amount("min doqquz yüz doxsan doqquz")  # 1999
+words_to_ordinal("iyirmi beşinci")  # 25
 ordinal_to_words(25)  # iyirmi beşinci
 currency_to_words("2.50")  # iki manat əlli qəpik
 
