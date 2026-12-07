@@ -230,6 +230,34 @@ def ordinal_to_words(number: int) -> str:
     return words + suffix
 
 
+def words_to_ordinal(words: str) -> int:
+    """Parses an Azerbaijani ordinal back to a positive integer (inverse of ``ordinal_to_words``).
+
+    >>> words_to_ordinal("iyirmi beşinci")
+    25
+    >>> words_to_ordinal("birinci")
+    1
+
+    Raises ``ValueError`` for anything ``ordinal_to_words`` would not produce.
+    """
+    if not isinstance(words, str):
+        raise TypeError("words must be a string")
+    text = " ".join(lower(words).split())
+    if not text:
+        raise ValueError("words must not be empty")
+
+    for suffix in sorted(set(_ORDINAL_SUFFIXES.values()) | {s[1:] for s in _ORDINAL_SUFFIXES.values()}, key=len, reverse=True):
+        if not text.endswith(suffix):
+            continue
+        try:
+            number = words_to_amount(text[: -len(suffix)])
+        except ValueError:
+            continue
+        if number >= 1 and ordinal_to_words(number) == text:
+            return number
+    raise ValueError("invalid ordinal words: %r" % words)
+
+
 def currency_to_words(amount: Union[int, float, str, Decimal]) -> str:
     """Writes a manat amount in words with qəpik ("iki manat əlli qəpik").
 

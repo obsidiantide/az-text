@@ -229,3 +229,27 @@ def test_words_to_amount_rejects_invalid(words):
 def test_words_to_amount_rejects_non_string():
     with pytest.raises(TypeError):
         words_to_amount(5)  # type: ignore[arg-type]
+
+
+from az_text import words_to_ordinal
+
+
+@pytest.mark.parametrize("number", [1, 2, 3, 4, 9, 10, 11, 20, 25, 40, 99, 100, 101, 1000, 2024, 1000000])
+def test_words_to_ordinal_round_trip(number):
+    assert words_to_ordinal(ordinal_to_words(number)) == number
+
+
+def test_words_to_ordinal_known_values_and_case():
+    assert words_to_ordinal("iyirmi beşinci") == 25
+    assert words_to_ordinal("  Birinci ") == 1
+
+
+@pytest.mark.parametrize("bad", ["", "   ", "beş", "birinc", "sıfırıncı", "beşinci iyirmi", "xyzinci"])
+def test_words_to_ordinal_rejects_invalid_input(bad):
+    with pytest.raises(ValueError):
+        words_to_ordinal(bad)
+
+
+def test_words_to_ordinal_rejects_non_string():
+    with pytest.raises(TypeError):
+        words_to_ordinal(5)
