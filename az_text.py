@@ -1,6 +1,6 @@
 import re
 from decimal import Decimal, InvalidOperation
-from typing import Tuple, Union
+from typing import List, Tuple, Union
 
 CYRILLIC_TO_LATIN = {
     'А': 'A', 'Б': 'B', 'В': 'V', 'Г': 'Q', 'Ғ': 'Ğ', 'Д': 'D', 'Е': 'E', 'Ә': 'Ə',
@@ -284,6 +284,42 @@ def currency_to_words(amount: Union[int, float, str, Decimal]) -> str:
     if qepik:
         parts.append(amount_to_words(qepik) + " qəpik")
     return " ".join(parts)
+
+
+def words_to_currency(words: str) -> Decimal:
+    """Parses a phrase made by `currency_to_words` back into a Decimal amount.
+
+    "iki manat əlli qəpik" -> Decimal("2.50"); "on qəpik" -> Decimal("0.10").
+    Raises ValueError for anything that is not a valid manat/qəpik phrase.
+    """
+    if not isinstance(words, str):
+        raise TypeError("words must be a string")
+    tokens = words.split()
+    if not tokens:
+        raise ValueError("invalid currency words: %r" % words)
+
+    manat_words: List[str] = []
+    qepik_words: List[str] = []
+    seen_manat = seen_qepik = False
+    current: List[str] = []
+    for token in tokens:
+        unit = token.lower()
+        if unit == "manat" and not seen_manat and not seen_qepik:
+            manat_words, current, seen_manat = current, [], True
+        elif unit in ("qəpik", "qepik") and not seen_qepik:
+            qepik_words, current, seen_qepik = current, [], True
+        else:
+            current.append(token)
+    if current or not (seen_manat or seen_qepik):
+        raise ValueError("invalid currency words: %r" % words)
+    if (seen_manat and not manat_words) or (seen_qepik and not qepik_words):
+        raise ValueError("invalid currency words: %r" % words)
+
+    manat = words_to_amount(" ".join(manat_words)) if seen_manat else 0
+    qepik = words_to_amount(" ".join(qepik_words)) if seen_qepik else 0
+    if qepik > 99:
+        raise ValueError("qəpik part must be below 100: %r" % words)
+    return Decimal(manat * 100 + qepik) / 100
 
 
 _ALPHABET = "abcçdeəfgğhxıijkqlmnoöprsştuüvyz"

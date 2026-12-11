@@ -253,3 +253,33 @@ def test_words_to_ordinal_rejects_invalid_input(bad):
 def test_words_to_ordinal_rejects_non_string():
     with pytest.raises(TypeError):
         words_to_ordinal(5)
+
+
+def test_words_to_currency_examples():
+    from decimal import Decimal
+    from az_text import words_to_currency
+
+    assert words_to_currency("iki manat əlli qəpik") == Decimal("2.50")
+    assert words_to_currency("bir manat") == Decimal("1")
+    assert words_to_currency("on qəpik") == Decimal("0.10")
+    assert words_to_currency("sıfır manat") == Decimal("0")
+
+
+def test_words_to_currency_round_trip():
+    from decimal import Decimal
+    from az_text import currency_to_words, words_to_currency
+
+    for value in ["0", "0.01", "0.99", "1", "12.34", "100.05", "1000000.99"]:
+        assert words_to_currency(currency_to_words(value)) == Decimal(value)
+
+
+def test_words_to_currency_rejects_invalid():
+    import pytest
+    from az_text import words_to_currency
+
+    for bad in ["", "manat", "qəpik", "iki", "iki qəpik manat", "bir manat yüz qəpik",
+                "iki manat manat", "iki manat əlli qəpik üç"]:
+        with pytest.raises(ValueError):
+            words_to_currency(bad)
+    with pytest.raises(TypeError):
+        words_to_currency(5)  # type: ignore[arg-type]

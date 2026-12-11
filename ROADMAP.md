@@ -8,7 +8,7 @@
 - [x] Azerbaijani-aware `title` case conversion
 - [x] Parse number words back to integers via `words_to_amount`
 - [x] Parse ordinals back to integers via `words_to_ordinal`
-- [ ] Parse currency phrases back to amounts
+- [x] Parse currency phrases back to amounts via `words_to_currency`
 
 ## Test Coverage
 - [x] Edge cases for transliteration, case conversion, slugify and `amount_to_words`
