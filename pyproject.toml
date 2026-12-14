@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "az-text"
+version = "0.1.0"
+description = "Essential utilities for processing Azerbaijani text"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[tool.setuptools]
+packages = ["az_text"]
+
+[tool.setuptools.package-data]
+az_text = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+
+[tool.mypy]
+strict = true

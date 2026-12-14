@@ -15,7 +15,7 @@
 - [x] Round-trip property tests with hypothesis
 
 ## Architecture & Refactoring
-- [ ] Package layout (`az_text/` with submodules) and `pyproject.toml`
+- [x] Package layout (`az_text/` with submodules) and `pyproject.toml`
 - [x] Type hints and a mypy check in CI
 
 ## Performance & Polish
