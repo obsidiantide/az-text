@@ -16,7 +16,8 @@ packages = ["az_text"]
 az_text = ["py.typed"]
 
 [tool.pytest.ini_options]
-testpaths = ["."]
+testpaths = [".", "az_text"]
+addopts = "--doctest-modules"
 
 [tool.mypy]
 strict = true
