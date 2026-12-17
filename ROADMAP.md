@@ -21,3 +21,9 @@
 ## Performance & Polish
 - [x] Use `str.translate` tables instead of per-character dict lookups
 - [x] GitHub Actions workflow running pytest
+
+## Next
+- [ ] Core: `format_phone` helper for Azerbaijani numbers (+994 normalisation)
+- [ ] Tests: cover `sort_key` with mixed-case and non-alphabet characters
+- [ ] Refactor: share the vowel/suffix tables between `numbers` and a future `suffixes` module
+- [ ] Polish: publish `py.typed` check in CI (`mypy --strict` on tests)
