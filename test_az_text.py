@@ -283,3 +283,16 @@ def test_words_to_currency_rejects_invalid():
             words_to_currency(bad)
     with pytest.raises(TypeError):
         words_to_currency(5)  # type: ignore[arg-type]
+
+
+def test_words_round_trip_over_every_number_up_to_2000():
+    for n in range(0, 2001):
+        assert words_to_amount(amount_to_words(n)) == n
+        if n >= 1:
+            assert words_to_ordinal(ordinal_to_words(n)) == n
+
+
+@pytest.mark.parametrize("n", [10**3 - 1, 10**6 - 1, 10**9 - 1, 10**12 - 1, 10**15 - 1])
+def test_words_round_trip_at_scale_boundaries(n):
+    assert words_to_amount(amount_to_words(n)) == n
+    assert words_to_ordinal(ordinal_to_words(n)) == n
