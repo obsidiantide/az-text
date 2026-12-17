@@ -3,6 +3,26 @@ from typing import List, Union
 
 from .casing import lower
 
+_ONES = ["", "bir", "iki", "üç", "dörd", "beş", "altı", "yeddi", "səkkiz", "doqquz"]
+_TENS = ["", "on", "iyirmi", "otuz", "qırx", "əlli", "altmış", "yetmiş", "səksən", "doxsan"]
+
+
+def _convert_less_than_1000(n: int) -> str:
+    words = []
+    h = n // 100
+    if h > 0:
+        if h > 1:
+            words.append(_ONES[h])
+        words.append("yüz")
+    t = (n % 100) // 10
+    o = n % 10
+    if t > 0:
+        words.append(_TENS[t])
+    if o > 0:
+        words.append(_ONES[o])
+    return " ".join(words)
+
+
 def amount_to_words(amount: int) -> str:
     """Converts non-negative integer amounts to written Azerbaijani words."""
     if isinstance(amount, bool) or not isinstance(amount, int):
@@ -11,24 +31,6 @@ def amount_to_words(amount: int) -> str:
         raise ValueError("amount must be non-negative")
     if amount == 0:
         return "sıfır"
-        
-    ones = ["", "bir", "iki", "üç", "dörd", "beş", "altı", "yeddi", "səkkiz", "doqquz"]
-    tens = ["", "on", "iyirmi", "otuz", "qırx", "əlli", "altmış", "yetmiş", "səksən", "doxsan"]
-    
-    def convert_less_than_1000(n: int) -> str:
-        words = []
-        h = n // 100
-        if h > 0:
-            if h > 1:
-                words.append(ones[h])
-            words.append("yüz")
-        t = (n % 100) // 10
-        o = n % 10
-        if t > 0:
-            words.append(tens[t])
-        if o > 0:
-            words.append(ones[o])
-        return " ".join(words)
 
     if amount >= 10**15:
         raise ValueError("amount must be less than 10**15")
@@ -37,28 +39,28 @@ def amount_to_words(amount: int) -> str:
 
     trillions = amount // 10**12
     if trillions > 0:
-        result.append(convert_less_than_1000(trillions))
+        result.append(_convert_less_than_1000(trillions))
         result.append("trilyon")
 
     billions = (amount % 10**12) // 1000000000
     if billions > 0:
-        result.append(convert_less_than_1000(billions))
+        result.append(_convert_less_than_1000(billions))
         result.append("milyard")
 
     millions = (amount % 1000000000) // 1000000
     if millions > 0:
-        result.append(convert_less_than_1000(millions))
+        result.append(_convert_less_than_1000(millions))
         result.append("milyon")
     
     thousands = (amount % 1000000) // 1000
     if thousands > 0:
         if thousands > 1:
-            result.append(convert_less_than_1000(thousands))
+            result.append(_convert_less_than_1000(thousands))
         result.append("min")
         
     remainder = amount % 1000
     if remainder > 0:
-        result.append(convert_less_than_1000(remainder))
+        result.append(_convert_less_than_1000(remainder))
         
     return " ".join(result).strip()
 
@@ -124,6 +126,12 @@ _ORDINAL_SUFFIXES = {
     "ö": "üncü", "ü": "üncü",
 }
 _VOWELS = "aıoueəiöü"
+# Longest first, so "ıncı" is tried before the vowel-less "ncı" form.
+_ORDINAL_PARSE_SUFFIXES = sorted(
+    set(_ORDINAL_SUFFIXES.values()) | {s[1:] for s in _ORDINAL_SUFFIXES.values()},
+    key=len,
+    reverse=True,
+)
 
 
 def ordinal_to_words(number: int) -> str:
@@ -157,7 +165,7 @@ def words_to_ordinal(words: str) -> int:
     if not text:
         raise ValueError("words must not be empty")
 
-    for suffix in sorted(set(_ORDINAL_SUFFIXES.values()) | {s[1:] for s in _ORDINAL_SUFFIXES.values()}, key=len, reverse=True):
+    for suffix in _ORDINAL_PARSE_SUFFIXES:
         if not text.endswith(suffix):
             continue
         try:
